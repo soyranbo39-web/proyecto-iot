@@ -2,8 +2,8 @@
 
 #include <DHT.h>
 
-const char* WIFI_SSID = "INFINITUMADF7_2.4";
-const char* WIFI_PASSWORD = "Yo2Rrty23V";
+const char* WIFI_SSID = "TU_WIFI";
+const char* WIFI_PASSWORD = "TU_PASSWORD";
 const char* MQTT_SERVER = "192.168.1.69";
 const int MQTT_PORT = 1883;
 

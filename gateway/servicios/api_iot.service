@@ -1,0 +1,20 @@
+[Unit]
+Description=API REST Flask de Monitoreo Ambiental IoT
+After=network.target mosquitto.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/proyecto-iot
+ExecStart=/home/pi/proyecto-iot/.venv/bin/python gateway/src/main_api.py
+Restart=always
+RestartSec=5
+Environment=BROKER_HOST=127.0.0.1
+Environment=BROKER_PORT=1883
+Environment=TOPIC_CONTROL_BASE=iot/control
+Environment=ARCHIVO_DATOS=gateway/datos/lecturas.json
+Environment=API_HOST=0.0.0.0
+Environment=API_PORT=5000
+
+[Install]
+WantedBy=multi-user.target

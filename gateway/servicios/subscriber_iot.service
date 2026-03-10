@@ -1,0 +1,18 @@
+[Unit]
+Description=Subscriber MQTT de Monitoreo Ambiental IoT
+After=network.target mosquitto.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/proyecto-iot
+ExecStart=/home/pi/proyecto-iot/.venv/bin/python gateway/src/main_subscriber.py
+Restart=always
+RestartSec=5
+Environment=BROKER_HOST=127.0.0.1
+Environment=BROKER_PORT=1883
+Environment=TOPIC_DATOS=iot/ambiente/#
+Environment=ARCHIVO_DATOS=gateway/datos/lecturas.json
+
+[Install]
+WantedBy=multi-user.target

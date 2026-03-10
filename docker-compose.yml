@@ -1,0 +1,57 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: iot_mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+
+  subscriber:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: iot_subscriber
+    command: ["python", "gateway/src/main_subscriber.py"]
+    environment:
+      BROKER_HOST: mosquitto
+      BROKER_PORT: "1883"
+      TOPIC_DATOS: iot/ambiente/#
+      ARCHIVO_DATOS: /app/gateway/datos/lecturas.json
+    depends_on:
+      - mosquitto
+    volumes:
+      - ./gateway/datos:/app/gateway/datos
+
+  api:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: iot_api
+    command: ["python", "gateway/src/main_api.py"]
+    environment:
+      BROKER_HOST: mosquitto
+      BROKER_PORT: "1883"
+      TOPIC_CONTROL_BASE: iot/control
+      ARCHIVO_DATOS: /app/gateway/datos/lecturas.json
+      API_HOST: 0.0.0.0
+      API_PORT: "5000"
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mosquitto
+      - subscriber
+    volumes:
+      - ./gateway/datos:/app/gateway/datos
+
+  simulador_nodos:
+    build:
+      context: .
+      dockerfile: simulacion/Dockerfile
+    container_name: iot_simulador_nodos
+    depends_on:
+      - mosquitto
+
+volumes:
+  mosquitto_data:

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monitoreo Ambiental IoT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <h1>Sistema de Monitoreo Ambiental IoT</h1>
+    <p>Red multi-nodo ESP32 + MQTT + Raspberry Pi + Flask</p>
+    <div id="estado-api" class="estado">Conectando API...</div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Ultimas lecturas</h2>
+      <div id="nodos" class="rejilla"></div>
+    </section>
+
+    <section>
+      <h2>Historico (ultimas 50 lecturas)</h2>
+      <canvas id="graficaTemperatura"></canvas>
+      <canvas id="graficaHumedad"></canvas>
+      <canvas id="graficaLuz"></canvas>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

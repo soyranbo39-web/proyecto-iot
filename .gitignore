@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Datos locales
+gateway/datos/*.json
+!gateway/datos/.gitkeep
+
+# SO / IDE
+.DS_Store
+.vscode/
+
+# PlatformIO / Arduino build artifacts
+.pio/
+.pioenvs/
+.piolibdeps/
+*.bin
+*.elf
+*.map

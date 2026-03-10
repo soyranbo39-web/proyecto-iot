@@ -1,0 +1,80 @@
+<mxfile host="app.diagrams.net" modified="2026-03-10T12:00:00.000Z" agent="GPT-5.3-Codex" version="24.7.17" type="device" compressed="false">
+  <diagram id="arquitectura-iot" name="Arquitectura IoT">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="10" value="Capa 1: Nodos ESP32" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#4E79A7;fillColor=#EAF2FB;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="350" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="nodo1&#xa;DHT11/DHT22 + LDR + Relay" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#4E79A7;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="85" y="150" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="nodo2&#xa;DHT11/DHT22 + LDR + Relay" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#4E79A7;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="85" y="275" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="nodo3&#xa;DHT11/DHT22 + LDR + Relay" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#4E79A7;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="85" y="400" width="260" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="20" value="Capa 2: Comunicacion MQTT" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#F28E2B;fillColor=#FFF2E6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="210" width="280" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Mosquitto Broker" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#F28E2B;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="530" y="275" width="160" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="30" value="Capa 3: Gateway Raspberry Pi" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#59A14F;fillColor=#EAF7E8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="110" width="420" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="Subscriber Python" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#59A14F;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="870" y="180" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="lecturas.json" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;strokeColor=#59A14F;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="180" width="130" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="API Flask" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#59A14F;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="970" y="330" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="40" value="Capa 4: Visualizacion y Control" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#E15759;fillColor=#FDEBEC;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="220" width="340" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="Dashboard HTML/CSS/JS" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#E15759;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="290" width="240" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="100" value="iot/ambiente/nodo1" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4E79A7;fontSize=11;" edge="1" parent="1" source="11" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="101" value="iot/ambiente/nodo2" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4E79A7;fontSize=11;" edge="1" parent="1" source="12" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="102" value="iot/ambiente/nodo3" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4E79A7;fontSize=11;" edge="1" parent="1" source="13" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="103" value="mensajes" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#59A14F;fontSize=11;" edge="1" parent="1" source="21" target="31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="104" value="guardar" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#59A14F;fontSize=11;" edge="1" parent="1" source="31" target="32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="105" value="consultas" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#59A14F;fontSize=11;" edge="1" parent="1" source="32" target="33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="106" value="/api" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#E15759;fontSize=11;" edge="1" parent="1" source="33" target="41">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="107" value="POST /api/control" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#E15759;fontSize=11;" edge="1" parent="1" source="41" target="33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="108" value="iot/control/nodoX" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#F28E2B;fontSize=11;" edge="1" parent="1" source="33" target="21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
